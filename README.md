@@ -60,6 +60,8 @@ tag/        LoRa 다이버 태그 펌웨어 (2차)
 - [0단계: 맥북으로 AIS 선박 수신하기](docs/step0-rtl-sdr.md)
 - [보트 키트 설계](docs/boat-kit.md)
 - [관제 서비스 설계](docs/control-service.md)
+- [LoRa 링크 설계 (거리, 규정, 전원)](docs/lora-link.md)
+- [구매 목록](docs/shopping-list.md)
 
 ## 주의
 

@@ -85,4 +85,6 @@ SOS 판정 조건:
 - [ ] RTL-SDR Blog V4와 VHF 안테나 주문
 - [ ] 게이트웨이 하드웨어 구성 확정 (Pi 5 + dAISy HAT + LoRa 컨센트레이터)
 - [ ] 알로나 비치 방카 보트의 AIS 플로터 여부 확인
-- [ ] 필리핀 LoRa 허용 대역과 출력 규정 확인
+- [x] 필리핀 LoRa 허용 대역과 출력 규정 확인 → 915~918MHz, 25mW ([LoRa 링크 설계](lora-link.md))
+- [ ] RTL-SDR 키트, T-Beam Supreme, Heltec V3 주문 ([구매 목록](shopping-list.md))
+- [ ] LoRa 보드 도착 후 Meshtastic으로 한강공원 거리 테스트
