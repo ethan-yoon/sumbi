@@ -65,7 +65,64 @@
 | [Meshtastic: 초기 설정](https://meshtastic.org/docs/getting-started/initial-config/) | 지역 설정, 파이썬 CLI |
 | [Seeed Studio: Meshtastic 지역별 주파수](https://wiki.seeedstudio.com/meshtastic_kit_wio_tracker_1110/) | KR 920.0~923.0 MHz |
 
-## 6. 위치정보 규정 (웹 관제 서비스, 국내)
+### LoRa 규정과 거리 (2026-12-18 추가)
+
+| 자료 | 메모 |
+|---|---|
+| [국내 917~923.5 MHz 대역 LoRa 성능 분석 (KoreaScience, 2017)](https://www.koreascience.or.kr/article/JAKO201712835102601.pdf) | 국내 대역에서는 주파수 호핑, LBT, 듀티 사이클 중 하나를 써야 함 |
+| [MultiTech: KR920 LoRa 모듈 (LBT)](https://multitech.com/product/programmable-rf-modules-kr920-mhz-korea/) | 한국용 LBT 지원 모듈 판매 사례 |
+| [The Things Network 포럼: 한국 LBT](https://thethingsnetwork.org/forum/t/is-lbt-listen-before-talk-supported-by-the-things-gateway/4381/3) | 한국은 LBT가 필수라는 커뮤니티 설명 (공식 문서로 재확인 필요) |
+| [과기정통부 고시: 신고하지 아니하고 개설할 수 있는 무선국용 무선기기](https://www.law.go.kr/LSW/flDownload.do?flSeq=161548805) | 비면허 무선기기 출력·조건의 공식 근거 |
+| [KC 무선인증 설명 (엘리먼트코리아)](https://elementkorea.kr/?p=9094) | 판매용 무선기기의 적합성평가 개요 |
+
+- 필리핀 기준 대역·출력·NTC 형식 승인은 [LoRa 링크 설계](lora-link.md) 3절, 바다 위 LoRa 거리 사례는 같은 문서 2절 참고.
+- 다이버 → 보트 이론상 거리(전파 수평선): 손에 든 0.2 m → 보트 2 m 약 7.7 km, SMB 1.5 m → 보트 2.5 m 약 11.6 km. 실제는 파도·출력 제한으로 더 짧으니 현장 측정 필요.
+
+## 6. 숨비 로그 하드웨어 (2026-12-18 추가)
+
+### 압력 센서
+
+| 자료 | 메모 |
+|---|---|
+| [Blue Robotics Bar30 (GitHub)](https://github.com/bluerobotics/bar30-pressure-sensor) | MS5837-30BA, 최대 30 bar(300 m), I2C, 수심 분해능 2 mm |
+| [Blue Robotics Bar30 제품 페이지](https://bluerobotics.com/store/electronics/bar30-sensor-r1/) | 하우징 관통형. 3.3 V I2C, 5.5 V까지 전원 입력 |
+| [Bar 센서 가이드](https://bluerobotics.com/?p=227172) | M10 관통 부품 형태로 하우징 뚜껑의 M10 구멍에 설치. 예제 코드의 밀도: 민물 997, 바닷물 1029 kg/m³ |
+| [RobotShop: Bar30 PCB 버전](https://www.robotshop.com/products/bluerobotics-bar30-high-resolution-300m-depth-pressure-sensor-pcb) | 49.98달러 (판매처 기준) |
+| [TE MS5837-30BA 데이터시트](https://www.farnell.com/datasheets/2917217.pdf) | 용도: 다이브 컴퓨터, 웨어러블. 변환 시간 약 0.6~4.54 ms |
+| [TE MS5837-30BA 제품 페이지](https://www.te.com/usa-en/product-CAT-BLPS0017.html) | 온도 출력 내장 |
+
+메모:
+- 센서 면은 반드시 물에 닿아야 함. 밀폐 하우징 안에 넣으면 안쪽 공기 압력만 잼.
+- 하우징 안에 기압 센서를 하나 더 넣으면 누수 감지에 쓸 수 있음 (BlueROV2도 내부 기압 센서 사용).
+- 1초 기록: 경과 시간 2 B + 수심(cm) 2 B + 수온(0.1 °C) 2 B = 6 B/초, 1시간 약 21 KB. RAM에 모아 1분마다 플래시에 기록.
+
+### 방수 하우징
+
+| 자료 | 메모 |
+|---|---|
+| [Blue Robotics 방수 하우징](https://bluerobotics.com/store/watertight-enclosures/wte-vp/) | 완성품 61달러부터. 2인치 아크릴 100 mm 튜브: 내경 약 49.5 mm, 외경 58 mm, 75 g, 225 m 등급. 2인치 뚜껑은 M10 구멍 0/2/4개 |
+| [Blue Robotics 방수 하우징 카테고리](https://bluerobotics.com/product-category/watertight-enclosures) | 튜브 25달러~, 뚜껑 16달러~ |
+| [RobotShop: 2인치 아크릴 무구멍 뚜껑](https://www.robotshop.com/products/bluerobotics-cast-acrylic-end-cap-blank-no-holes-50-mm-2-inch-500m) | 16달러 |
+| [RobotShop: 2인치 알루미늄 뚜껑 M10 구멍 4개](https://www.robotshop.com/products/bluerobotics-end-cap-50-mm-2-inch-aluminum-4x-m10-hole-1000m) | 38달러 |
+| [BlueROV2](https://bluerobotics.com/store/rov/bluerov2/) | 방수 확인용 진공 테스트 펌프를 함께 제공 |
+| [AQUROV 공식 스토어 (AliExpress)](https://aqurov.fr.aliexpress.com/store/1102884541) | ROVMAKER 아크릴 뚜껑 10.09달러, 아크릴 튜브 29.43달러, M10 관통 부품 12.75달러 등. 수심 등급 불확실 → 압력 시험 필수 |
+| [AliExpress: M10 포팅 케이블 관통 부품](https://de.aliexpress.com/item/1005005842123428.html) | 부속품 구매처 사례 |
+| [Blu-Sub 아크릴 튜브](https://blu-sub.com/products/subsea-enclosure-acrylic-tube) | 250 m 등급, M10 구멍. 지름 85 mm부터라 숨비 로그엔 큼 |
+
+결론 메모: 시제품은 Blue Robotics 2인치(M10 구멍 뚜껑) + Bar30. 알리 부품을 모아도 비슷한 가격에 수심 등급이 불확실함. 펌웨어가 안정되면 에폭시 포팅으로 소형화.
+
+### 다이브 컴퓨터 관련 (참고)
+
+| 자료 | 메모 |
+|---|---|
+| [EN 13319:2000 (BSI)](https://knowledge.bsigroup.com/products/diving-accessories-depth-gauges-and-combined-depth-and-time-measuring-devices-functional-and-safety-requirements-test-methods) | 수심계, 수심·시간 측정 장치의 기능·안전 요건과 시험 방법 |
+| [EN 13319 요약 (iTeh)](https://standards.iteh.ai/catalog/standards/cen/5d35e933-ca50-4d80-8c9d-631f5597b784/en-13319-2000) | 감압 정보 표시는 범위에서 제외 |
+| [heinrichs weikamp hwOS 펌웨어](https://heinrichsweikamp.com/service_/firmware-hwos-ostc-2-ostc-cr) | 오픈소스 기반 다이브 컴퓨터(OSTC) 펌웨어 |
+| [DiveIno (GitHub)](https://github.com/kornel-schrenk/DiveIno) | 아두이노 기반 DIY 다이브 컴퓨터 프로젝트 |
+| [divec (GitHub)](https://github.com/wydaegheb/divec) | Bühlmann ZHL + Gradient Factor 개인 프로젝트 |
+| [libdivecomputer](https://sourceforge.net/p/libdivecomputer/code) | 다이브 컴퓨터 로그를 읽는 오픈소스 라이브러리 |
+
+## 7. 위치정보 규정 (웹 관제 서비스, 국내)
 
 | 자료 | 메모 |
 |---|---|
