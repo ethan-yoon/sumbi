@@ -62,6 +62,7 @@ tag/        LoRa 다이버 태그 펌웨어 (2차)
 - [관제 서비스 설계](docs/control-service.md)
 - [LoRa 링크 설계 (거리, 규정, 전원)](docs/lora-link.md)
 - [구매 목록](docs/shopping-list.md)
+- [숨비 로그 설계 (수중 수심 기록 장치)](docs/sumbi-log.md)
 - [제품 카탈로그 (2026-12-18, 기존 설계와 정리 전)](docs/catalog.md)
 - [참고 자료 모음](docs/references.md)
 
